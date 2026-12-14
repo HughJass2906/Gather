@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: gather-chat
+    runtime: python
+    plan: 0.5c-512mb
+    buildCommand: echo "Gather uses Python's standard library"
+    startCommand: python server.py
+    healthCheckPath: /health
+    disk:
+      name: gather-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GATHER_DATA_DIR
+        value: /var/data
